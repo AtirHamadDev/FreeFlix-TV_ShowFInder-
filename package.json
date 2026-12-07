@@ -1,0 +1,13 @@
+{
+  "name": "freeflix",
+  "version": "1.0.0",
+  "description": "FreeFlix - TV show discovery website built with HTML5, Tailwind CSS, Vanilla JavaScript, and the TVmaze API.",
+  "scripts": {
+    "build:css": "npx @tailwindcss/cli -i ./src/input.css -o ./css/output.css",
+    "watch:css": "npx @tailwindcss/cli -i ./src/input.css -o ./css/output.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.0.0",
+    "tailwindcss": "^4.0.0"
+  }
+}

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FreeFlix – TV Show Finder</title>
+
+  <!-- Google Fonts: Poppins for headings/logo and Inter for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Compiled Tailwind CSS -->
+  <link rel="stylesheet" href="./css/output.css">
+</head>
+<body class="bg-main-bg text-main-text font-body min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- A. Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-main-bg/95 backdrop-blur-sm border-b border-secondary-bg">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Main Navigation">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <a href="#home" class="flex items-center gap-2 font-heading text-2xl font-bold tracking-tight text-main-text">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-primary-accent text-main-text text-sm font-bold">
+            F
+          </span>
+          <span>FREE<span class="text-secondary-accent">FLIX</span></span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <ul class="hidden md:flex items-center gap-8 text-sm font-medium">
+          <li>
+            <a href="#home" class="text-main-text hover:text-secondary-accent transition-colors">Home</a>
+          </li>
+          <li>
+            <a href="#discover" class="text-secondary-text hover:text-main-text transition-colors">Discover</a>
+          </li>
+          <li>
+            <a href="#favourites" class="inline-flex items-center gap-1.5 text-secondary-text hover:text-main-text transition-colors">
+              <span>Favourites</span>
+              <span id="nav-favourites-count" class="px-2 py-0.5 text-xs rounded-full bg-secondary-bg text-primary-accent font-semibold">0</span>
+            </a>
+          </li>
+          <li>
+            <a href="#search-bar" id="nav-search-link" class="px-4 py-2 rounded-lg bg-secondary-bg hover:bg-primary-accent text-main-text transition-colors">
+              Search
+            </a>
+          </li>
+        </ul>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden inline-flex items-center justify-center p-2 rounded-lg bg-secondary-bg text-main-text hover:bg-primary-accent transition-colors"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Toggle navigation menu"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Navigation Menu -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 border-t border-secondary-bg mt-2 pt-3">
+        <ul class="flex flex-col gap-3 text-sm font-medium">
+          <li>
+            <a href="#home" class="block py-1.5 text-main-text hover:text-secondary-accent transition-colors mobile-nav-link">Home</a>
+          </li>
+          <li>
+            <a href="#discover" class="block py-1.5 text-secondary-text hover:text-main-text transition-colors mobile-nav-link">Discover</a>
+          </li>
+          <li>
+            <a href="#favourites" class="flex items-center justify-between py-1.5 text-secondary-text hover:text-main-text transition-colors mobile-nav-link">
+              <span>Favourites</span>
+              <span id="mobile-favourites-count" class="px-2 py-0.5 text-xs rounded-full bg-secondary-bg text-primary-accent font-semibold">0</span>
+            </a>
+          </li>
+          <li>
+            <a href="#search-bar" id="mobile-search-link" class="block py-2 px-3 rounded-lg bg-secondary-bg text-main-text hover:bg-primary-accent transition-colors text-center mobile-nav-link">
+              Search Shows
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+    <!-- B. Hero Section -->
+    <section id="home" class="scroll-mt-20 border-b border-secondary-bg bg-secondary-bg/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div class="max-w-3xl">
+          <p class="inline-block text-xs font-semibold uppercase tracking-widest text-secondary-accent mb-3">
+            TV Show Discovery Platform
+          </p>
+          <h1 class="font-heading text-3xl sm:text-5xl font-bold text-main-text leading-tight">
+            Discover Your Next Favourite Show.
+          </h1>
+          <p class="mt-4 text-base sm:text-lg text-secondary-text leading-relaxed">
+            Explore thousands of TV shows, discover hidden gems and find your next binge-worthy series.
+          </p>
+
+          <!-- Search Form -->
+          <form id="search-bar" class="scroll-mt-24 mt-8 flex flex-col sm:flex-row gap-3" novalidate>
+            <label for="search-input" class="sr-only">Search TV shows</label>
+            <input
+              id="search-input"
+              type="text"
+              placeholder="Search for a TV show (e.g. Breaking Bad, Stranger Things)..."
+              class="flex-1 px-4 py-3 rounded-xl bg-secondary-bg border border-primary-accent/40 text-main-text placeholder-secondary-text focus:outline-none focus:border-primary-accent"
+            >
+            <div class="flex gap-3">
+              <button
+                id="search-btn"
+                type="submit"
+                class="flex-1 sm:flex-none px-6 py-3 rounded-xl bg-primary-accent hover:bg-secondary-accent text-main-text font-medium transition-colors cursor-pointer"
+              >
+                Search
+              </button>
+              <a
+                href="#discover"
+                class="flex-1 sm:flex-none px-6 py-3 rounded-xl bg-secondary-bg hover:bg-secondary-bg/80 border border-primary-accent/50 text-main-text font-medium text-center transition-colors"
+              >
+                Explore Shows
+              </a>
+            </div>
+          </form>
+
+          <!-- Validation / Status Feedback for Search -->
+          <p id="search-feedback" class="mt-3 text-sm text-secondary-accent hidden" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Search Results Section -->
+    <section id="search-results-section" class="hidden scroll-mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-b border-secondary-bg">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div>
+          <h2 id="search-results-heading" class="font-heading text-2xl font-bold text-main-text">Search Results</h2>
+          <p id="search-results-subheading" class="text-sm text-secondary-text mt-1"></p>
+        </div>
+        <button
+          id="clear-search-btn"
+          type="button"
+          class="px-4 py-2 rounded-lg bg-secondary-bg hover:bg-primary-accent text-sm text-main-text transition-colors cursor-pointer"
+        >
+          Clear Search
+        </button>
+      </div>
+
+      <!-- Search Loading Indicator -->
+      <div id="search-loading" class="hidden py-10 text-center text-secondary-text">
+        <div class="inline-block w-7 h-7 border-3 border-primary-accent border-t-transparent rounded-full animate-spin mb-2"></div>
+        <p class="text-sm">Searching TVmaze...</p>
+      </div>
+
+      <!-- Search Empty / Error Message -->
+      <div id="search-empty" class="hidden py-10 px-6 rounded-xl bg-secondary-bg text-center">
+        <p id="search-empty-text" class="text-secondary-text"></p>
+      </div>
+
+      <!-- Search Results Grid -->
+      <div id="search-results-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 sm:gap-5"></div>
+    </section>
+
+    <!-- C. Trending Shows Section -->
+    <section id="trending" class="scroll-mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-b border-secondary-bg">
+      <div class="flex items-end justify-between gap-4 mb-6">
+        <div>
+          <h2 class="font-heading text-2xl sm:text-3xl font-bold text-main-text">Trending Shows</h2>
+          <p class="text-sm text-secondary-text mt-1">Top-rated and popular series right now.</p>
+        </div>
+      </div>
+
+      <div id="trending-loading" class="py-10 text-center text-secondary-text">
+        <div class="inline-block w-7 h-7 border-3 border-primary-accent border-t-transparent rounded-full animate-spin mb-2"></div>
+        <p class="text-sm">Loading trending shows...</p>
+      </div>
+
+      <div id="trending-error" class="hidden py-8 px-6 rounded-xl bg-secondary-bg text-center text-secondary-accent"></div>
+
+      <div id="trending-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5"></div>
+    </section>
+
+    <!-- D. Explore by Genre Section -->
+    <section id="genres" class="scroll-mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-b border-secondary-bg">
+      <div class="mb-6">
+        <h2 class="font-heading text-2xl sm:text-3xl font-bold text-main-text">Explore by Genre</h2>
+        <p class="text-sm text-secondary-text mt-1">Select a genre to filter shows by category.</p>
+      </div>
+
+      <!-- Genre Buttons -->
+      <div id="genre-buttons" class="flex flex-wrap gap-2.5 mb-8">
+        <button type="button" data-genre="Action" class="genre-btn px-4 py-2 rounded-full bg-secondary-bg hover:bg-primary-accent text-sm font-medium text-main-text transition-colors cursor-pointer">Action</button>
+        <button type="button" data-genre="Drama" class="genre-btn px-4 py-2 rounded-full bg-secondary-bg hover:bg-primary-accent text-sm font-medium text-main-text transition-colors cursor-pointer">Drama</button>
+        <button type="button" data-genre="Comedy" class="genre-btn px-4 py-2 rounded-full bg-secondary-bg hover:bg-primary-accent text-sm font-medium text-main-text transition-colors cursor-pointer">Comedy</button>
+        <button type="button" data-genre="Crime" class="genre-btn px-4 py-2 rounded-full bg-secondary-bg hover:bg-primary-accent text-sm font-medium text-main-text transition-colors cursor-pointer">Crime</button>
+        <button type="button" data-genre="Thriller" class="genre-btn px-4 py-2 rounded-full bg-secondary-bg hover:bg-primary-accent text-sm font-medium text-main-text transition-colors cursor-pointer">Thriller</button>
+        <button type="button" data-genre="Romance" class="genre-btn px-4 py-2 rounded-full bg-secondary-bg hover:bg-primary-accent text-sm font-medium text-main-text transition-colors cursor-pointer">Romance</button>
+        <button type="button" data-genre="Science Fiction" class="genre-btn px-4 py-2 rounded-full bg-secondary-bg hover:bg-primary-accent text-sm font-medium text-main-text transition-colors cursor-pointer">Science Fiction</button>
+        <button type="button" data-genre="Adventure" class="genre-btn px-4 py-2 rounded-full bg-secondary-bg hover:bg-primary-accent text-sm font-medium text-main-text transition-colors cursor-pointer">Adventure</button>
+      </div>
+
+      <p id="genre-status" class="text-sm text-secondary-text mb-4">Choose a genre above to browse matching shows.</p>
+
+      <div id="genre-shows-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 sm:gap-5"></div>
+    </section>
+
+    <!-- E. All Shows Section -->
+    <section id="discover" class="scroll-mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-b border-secondary-bg">
+      <div class="mb-6">
+        <h2 class="font-heading text-2xl sm:text-3xl font-bold text-main-text">All Shows</h2>
+        <p class="text-sm text-secondary-text mt-1">Browse the TVmaze catalogue and save your favourites.</p>
+      </div>
+
+      <div id="all-shows-loading" class="py-10 text-center text-secondary-text">
+        <div class="inline-block w-7 h-7 border-3 border-primary-accent border-t-transparent rounded-full animate-spin mb-2"></div>
+        <p class="text-sm">Loading TV shows...</p>
+      </div>
+
+      <div id="all-shows-error" class="hidden py-8 px-6 rounded-xl bg-secondary-bg text-center text-secondary-accent"></div>
+
+      <!-- Responsive Grid: 2 mobile, 3-4 tablet, 5-6 desktop -->
+      <div id="all-shows-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 sm:gap-5"></div>
+
+      <div class="mt-8 text-center">
+        <button
+          id="load-more-btn"
+          type="button"
+          class="hidden px-6 py-3 rounded-xl bg-primary-accent hover:bg-secondary-accent text-main-text font-medium transition-colors cursor-pointer"
+        >
+          Load More Shows
+        </button>
+      </div>
+    </section>
+
+    <!-- F. Favourites Section -->
+    <section id="favourites" class="scroll-mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="mb-6">
+        <h2 class="font-heading text-2xl sm:text-3xl font-bold text-main-text">Your Favourites</h2>
+        <p class="text-sm text-secondary-text mt-1">Shows saved in your browser will stay here after refreshing.</p>
+      </div>
+
+      <div id="favourites-empty" class="py-10 px-6 rounded-xl bg-secondary-bg text-center">
+        <p class="text-main-text font-medium">You have no favourite shows yet.</p>
+        <p class="text-sm text-secondary-text mt-1">Click the Favourite button on any show card to save it here.</p>
+      </div>
+
+      <div id="favourites-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 sm:gap-5"></div>
+    </section>
+  </main>
+
+  <!-- G. Show Details Modal -->
+  <div
+    id="show-modal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div id="modal-panel" class="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-secondary-bg border border-primary-accent/40 shadow-2xl">
+      <!-- Close X Button -->
+      <button
+        id="modal-close-btn"
+        type="button"
+        class="sticky top-3 float-right mr-3 mt-3 z-10 w-9 h-9 rounded-full bg-main-bg/90 hover:bg-secondary-accent text-main-text flex items-center justify-center transition-colors cursor-pointer"
+        aria-label="Close show details"
+      >
+        &times;
+      </button>
+
+      <!-- Modal Loading State -->
+      <div id="modal-loading" class="hidden py-16 text-center text-secondary-text">
+        <div class="inline-block w-8 h-8 border-3 border-primary-accent border-t-transparent rounded-full animate-spin mb-3"></div>
+        <p class="text-sm">Loading show details...</p>
+      </div>
+
+      <!-- Modal Error State -->
+      <div id="modal-error" class="hidden py-16 px-6 text-center text-secondary-accent"></div>
+
+      <!-- Modal Content -->
+      <div id="modal-content" class="p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row gap-6">
+          <div class="w-44 sm:w-52 shrink-0 mx-auto sm:mx-0">
+            <img
+              id="modal-poster"
+              src="./assets/images/no-poster.svg"
+              alt="Show poster"
+              class="w-full rounded-xl object-cover bg-main-bg"
+            >
+          </div>
+
+          <div class="flex-1 min-w-0">
+            <h2 id="modal-title" class="font-heading text-2xl sm:text-3xl font-bold text-main-text"></h2>
+
+            <div id="modal-genres" class="flex flex-wrap gap-2 mt-3"></div>
+
+            <dl id="modal-meta" class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 mt-5 text-sm"></dl>
+
+            <div id="modal-website-wrap" class="hidden mt-5">
+              <a
+                id="modal-website"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-block px-4 py-2 rounded-lg bg-primary-accent hover:bg-secondary-accent text-main-text text-sm font-medium transition-colors"
+              >
+                Visit Official Website
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div id="modal-summary-wrap" class="mt-6 pt-5 border-t border-main-bg/60">
+          <h3 class="font-heading text-lg font-semibold text-main-text mb-2">Summary</h3>
+          <p id="modal-summary" class="text-sm sm:text-base text-secondary-text leading-relaxed"></p>
+        </div>
+
+        <div id="modal-cast-wrap" class="hidden mt-6 pt-5 border-t border-main-bg/60">
+          <h3 class="font-heading text-lg font-semibold text-main-text mb-3">Main Cast</h3>
+          <ul id="modal-cast" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-secondary-text"></ul>
+        </div>
+
+        <div class="mt-6 flex justify-end">
+          <button
+            id="modal-footer-close-btn"
+            type="button"
+            class="px-5 py-2.5 rounded-lg bg-main-bg hover:bg-primary-accent text-main-text text-sm font-medium transition-colors cursor-pointer"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- H. Footer -->
+  <footer class="bg-secondary-bg border-t border-primary-accent/20 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Brand & Short Description -->
+        <div>
+          <a href="#home" class="font-heading text-xl font-bold text-main-text">
+            FREE<span class="text-secondary-accent">FLIX</span>
+          </a>
+          <p class="mt-3 text-sm text-secondary-text leading-relaxed">
+            A clean, beginner-friendly TV show finder built to help you search series, browse genres, and save favourites.
+          </p>
+        </div>
+
+        <!-- About Section -->
+        <div>
+          <h3 class="font-heading text-base font-semibold text-main-text mb-3">About</h3>
+          <p class="text-sm text-secondary-text leading-relaxed">
+            FreeFlix is an educational web development project using HTML5, Tailwind CSS, Vanilla JavaScript, Local Storage, and live TV data from TVmaze.
+          </p>
+        </div>
+
+        <!-- Contact & TVmaze Attribution -->
+        <div>
+          <h3 class="font-heading text-base font-semibold text-main-text mb-3">Contact &amp; Attribution</h3>
+          <p class="text-sm text-secondary-text">
+            Email: <a href="mailto:atirhamad007@outlook.com" class="text-primary-accent hover:text-secondary-accent transition-colors">atirhamad007@outlook.com</a>
+          </p>
+          <p class="mt-3 text-sm text-secondary-text leading-relaxed">
+            Show data and images provided by
+            <a
+              href="https://www.tvmaze.com/api"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-secondary-accent hover:underline font-medium"
+            >TVmaze API</a>
+            (licensed under CC BY-SA).
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-main-bg/60 text-xs text-secondary-text flex flex-col sm:flex-row justify-between gap-2">
+        <p>&copy; 2026 FreeFlix. Built for Computer Science coursework.</p>
+        <p>Powered by TVmaze.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript Files (loaded in clear dependency order) -->
+  <script src="./js/api.js"></script>
+  <script src="./js/favourites.js"></script>
+  <script src="./js/search.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
