@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+/* Custom theme colours and fonts for FreeFlix */
+@theme {
+  --color-main-bg: #181322;
+  --color-secondary-bg: #211936;
+  --color-primary-accent: #9B5DE5;
+  --color-secondary-accent: #F15BB5;
+  --color-main-text: #f8f9fa;
+  --color-secondary-text: #B3AFC0;
+
+  --font-heading: "Poppins", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
+/* Base page styles using the @theme variables */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-main-bg);
+  color: var(--color-main-text);
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--font-heading);
+}
